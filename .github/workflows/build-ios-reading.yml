@@ -21,7 +21,12 @@ env:
 
 jobs:
   ios:
-    runs-on: macos-15
+    name: ios (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-14, macos-26, xcode-27]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
