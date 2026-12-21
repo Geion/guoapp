@@ -24,6 +24,7 @@ import '../explore/source_actions.dart';
 import '../follow/follow_page.dart';
 import '../history/history_page.dart';
 import '../mine/mine_page.dart';
+import '../reading/reading_page.dart';
 import '../player/docked_playback_bar.dart';
 import '../update_prompt.dart';
 import '../widgets/page_header.dart';
@@ -38,6 +39,7 @@ import '../widgets/source_bar.dart';
 enum AppTab {
   explore('发现', Icons.explore_outlined, Icons.explore),
   follow('追剧', Icons.bookmark_border_rounded, Icons.bookmark_rounded),
+  reading('阅读', Icons.menu_book_outlined, Icons.menu_book_rounded),
   history('历史', Icons.history_rounded, Icons.history_rounded),
   mine('我的', Icons.person_outline_rounded, Icons.person_rounded);
 
@@ -238,7 +240,7 @@ class AppShellState extends State<AppShell>
         AppTab.explore => widget.store.canBrowse,
         AppTab.history =>
           widget.store.historyTab && !AppScope.of(context).television,
-        AppTab.follow || AppTab.mine => true,
+        AppTab.follow || AppTab.reading || AppTab.mine => true,
       })
         tab,
   ];
@@ -369,6 +371,7 @@ class AppShellState extends State<AppShell>
       entryFocus: _followEntry,
       onExitUp: _tabFocus[AppTab.follow.index].requestFocus,
     ),
+    AppTab.reading => const ReadingPage(),
     AppTab.history => HistoryPage(store: widget.store, root: true),
     AppTab.mine => MinePage(
       store: widget.store,
@@ -501,7 +504,9 @@ class AppShellState extends State<AppShell>
                         final entry = switch (_tab) {
                           AppTab.follow => _followEntry,
                           AppTab.mine => _mineEntry,
-                          AppTab.explore || AppTab.history => null,
+                          AppTab.explore ||
+                          AppTab.reading ||
+                          AppTab.history => null,
                         };
                         if (event is KeyUpEvent ||
                             event.logicalKey != LogicalKeyboardKey.arrowDown ||

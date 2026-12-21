@@ -1,0 +1,1 @@
+{"adult":false,"api":1,"capabilities":["search"],"description":"自备示例内容：一本短篇小说和一本三页漫画，不访问网络","hosts":[],"id":"example-reading","name":"示例阅读源","runtime":"reading","type":"both","version":"1.0.0"}

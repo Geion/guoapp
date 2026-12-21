@@ -13,6 +13,9 @@ import '../detail/detail_page.dart';
 import '../downloads/downloads_page.dart';
 import '../history/history_page.dart';
 import '../modules/modules_page.dart';
+import '../../reading_library.dart';
+import '../../reading_modules.dart';
+import '../reading/reading_modules_page.dart';
 import '../shell/app_shell.dart';
 import '../settings/settings_page.dart';
 import '../widgets/drama_tile.dart';
@@ -71,6 +74,18 @@ class MinePage extends StatelessWidget {
   void _openModules(BuildContext context) =>
       openPage<void>(context, (_) => ModulesPage(store: store));
 
+  Future<void> _openReadingModules(BuildContext context) async {
+    final library = await ReadingLibrary.open();
+    if (!context.mounted) return;
+    final modules = ReadingModules(library);
+    await modules.load();
+    if (!context.mounted) return;
+    await openPage<void>(
+      context,
+      (_) => ReadingModulesPage(library: library, modules: modules),
+    );
+  }
+
   void _openSettings(BuildContext context) => openSettings(context, store);
 
   Widget _entries(BuildContext context) => GroupCard(
@@ -87,6 +102,11 @@ class MinePage extends StatelessWidget {
           title: tr('模块'),
           onTap: () => _openModules(context),
         ),
+      SettingsTile(
+        icon: Icons.menu_book_outlined,
+        title: tr('阅读模块'),
+        onTap: () => _openReadingModules(context),
+      ),
       SettingsTile(
         icon: Icons.settings_outlined,
         title: tr('设置'),
